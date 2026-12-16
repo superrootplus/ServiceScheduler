@@ -24,7 +24,7 @@ namespace ServiceScheduler
 
         public MainWindow()
         {
-            Title = "Планировщик служб Windows 2.1";
+            Title = "Планировщик служб Windows 2.1.1";
             Width = 1440;
             Height = 800;
             MinWidth = 1120;

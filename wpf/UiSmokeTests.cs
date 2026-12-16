@@ -8,6 +8,7 @@ using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Data;
 using System.Windows.Media;
+using System.Windows.Shapes;
 
 namespace ServiceScheduler
 {
@@ -60,6 +61,20 @@ namespace ServiceScheduler
                     TimePickerDialog.HourFromDial(9, 1) == 1 &&
                     TimePickerDialog.HourFromDial(21, 1) == 13,
                     "деление 12 выбирает 12 часов, остальные часы сохраняют половину суток");
+
+                string[] glyphs = { "\uE710", "\uE70F", "\uE74D", "\uE768", "\uE7E8",
+                    "\uE72C", "\uE8A5", "\uE897", "\uE916" };
+                bool vectorIcons = glyphs.All(glyph =>
+                {
+                    Button button = UiFactory.IconButton(glyph, "Проверка", UiFactory.Blue,
+                        UiFactory.BlueHover, null);
+                    Viewbox viewbox = button.Content as Viewbox;
+                    Path path = viewbox == null ? null : viewbox.Child as Path;
+                    return path != null && path.Data != null && path.Data.Bounds.Width > 0 &&
+                        path.Data.Bounds.Height > 0;
+                });
+                Check(vectorIcons,
+                    "все значки кнопок векторные и не зависят от шрифтов Windows");
 
                 List<ServiceInfo> services = ServiceOperations.GetServices();
                 TaskDialog dialog = new TaskDialog(null, services, null);

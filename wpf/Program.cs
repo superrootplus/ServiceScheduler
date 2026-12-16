@@ -10,7 +10,7 @@ namespace ServiceScheduler
 {
     public static class Program
     {
-        public const string Version = "2.1";
+        public const string Version = "2.1.1";
         private static Mutex guiMutex;
 
         [STAThread]

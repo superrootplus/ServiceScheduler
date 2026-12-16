@@ -3,7 +3,7 @@ namespace ServiceScheduler
     public static class HelpContent
     {
         public const string FullText =
-"ПЛАНИРОВЩИК СЛУЖБ WINDOWS 2.1\n" +
+"ПЛАНИРОВЩИК СЛУЖБ WINDOWS 2.1.1\n" +
 "Руководство пользователя\n\n" +
 
 "1. НАЗНАЧЕНИЕ И ЗАПУСК\n" +

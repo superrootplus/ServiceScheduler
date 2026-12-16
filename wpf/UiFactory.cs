@@ -3,6 +3,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Windows.Shapes;
 
 namespace ServiceScheduler
 {
@@ -78,19 +79,55 @@ namespace ServiceScheduler
                 BorderThickness = new Thickness(0),
                 Cursor = Cursors.Hand,
                 ToolTip = new TextBlock { Text = tooltip, FontSize = 14, Padding = new Thickness(4) },
-                Content = new TextBlock
+                Content = new Viewbox
                 {
-                    Text = glyph,
-                    FontFamily = new FontFamily("Segoe MDL2 Assets"),
-                    FontSize = 23,
-                    Foreground = Brushes.White,
-                    HorizontalAlignment = HorizontalAlignment.Center,
-                    VerticalAlignment = VerticalAlignment.Center
+                    Width = 24,
+                    Height = 24,
+                    Child = new Path
+                    {
+                        Data = IconGeometry(glyph),
+                        Width = 24,
+                        Height = 24,
+                        Stretch = Stretch.Uniform,
+                        Stroke = Brushes.White,
+                        StrokeThickness = 1.8,
+                        StrokeStartLineCap = PenLineCap.Round,
+                        StrokeEndLineCap = PenLineCap.Round,
+                        StrokeLineJoin = PenLineJoin.Round,
+                        Fill = glyph == "\uE768" ? Brushes.White : Brushes.Transparent
+                    }
                 }
             };
             button.Template = RoundedTemplate(Brush(color), Brush(hoverColor));
             if (click != null) button.Click += click;
             return button;
+        }
+
+        private static Geometry IconGeometry(string glyph)
+        {
+            switch (glyph)
+            {
+                case "\uE710":
+                    return Geometry.Parse("M12 5 L12 19 M5 12 L19 12");
+                case "\uE70F":
+                    return Geometry.Parse("M4 20 L4 16 L15.5 4.5 A2.12 2.12 0 0 1 19.5 8.5 L8 20 Z M13.5 6.5 L17.5 10.5");
+                case "\uE74D":
+                    return Geometry.Parse("M4 7 L20 7 M9 7 L9 4 L15 4 L15 7 M6 7 L7 21 L17 21 L18 7 M10 11 L10 17 M14 11 L14 17");
+                case "\uE768":
+                    return Geometry.Parse("M8 5 L19 12 L8 19 Z");
+                case "\uE7E8":
+                    return Geometry.Parse("M12 2 L12 11 M6.2 5.8 A9 9 0 1 0 17.8 5.8");
+                case "\uE72C":
+                    return Geometry.Parse("M20 6 L20 12 L14 12 M20 12 A8 8 0 0 0 5 6 M4 18 L4 12 L10 12 M4 12 A8 8 0 0 0 19 18");
+                case "\uE8A5":
+                    return Geometry.Parse("M6 3 L18 3 L18 21 L6 21 Z M9 7 L15 7 M9 11 L15 11 M9 15 L15 15");
+                case "\uE897":
+                    return Geometry.Parse("M9 8 A3.5 3.5 0 0 1 12 4.5 A3.5 3.5 0 0 1 15 8 C15 11 12 11 12 14 M12 18 L12 18.01");
+                case "\uE916":
+                    return Geometry.Parse("M12 2 A10 10 0 1 0 12 22 A10 10 0 1 0 12 2 M12 6 L12 12 L16 14");
+                default:
+                    throw new ArgumentOutOfRangeException("glyph");
+            }
         }
 
         public static Button TextButton(string text, string color, string hoverColor,
